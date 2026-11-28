@@ -1,0 +1,29 @@
+# Static HTML/CSS/JS site — no framework, no package manager, no build step.
+[build]
+  publish = "."
+  command = ""
+
+# The site has no index.html at the root; the home page lives in HTML/.
+# A redirect (not a rewrite) keeps the pages' relative "../CSS/..." paths working.
+[[redirects]]
+  from = "/"
+  to = "/HTML/home.html"
+  status = 302
+
+# Some pages reference assets with different casing than the folders on disk
+# (e.g. ../css/ vs CSS/, ../js/ vs JS/, ../Images/ vs IMAGES/). These non-forced
+# rewrites only apply when the requested path doesn't already match a file.
+[[redirects]]
+  from = "/css/*"
+  to = "/CSS/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/js/*"
+  to = "/JS/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/Images/*"
+  to = "/IMAGES/:splat"
+  status = 200
